@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="section-tabs">
+    <view wx:for="{{tabs}}" wx:key="key" class="{{item.tabClass}}" data-key="{{item.key}}" bindtap="switchTab">{{item.label}}</view>
+  </view>
+
+  <block wx:if="{{showSleep}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="muted">{{item.date}}</view>
+      <view style="margin-top:8rpx">起床 {{item.wakeTime}} ｜ 睡觉 {{item.sleepTime}} ｜ 时长 {{item.duration}} 小时</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有作息记录</view>
+    <view class="btn" bindtap="addSleep">记录今日作息</view>
+  </block>
+
+  <block wx:if="{{showExercise}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="muted">{{item.date}}</view>
+      <view style="margin-top:8rpx">{{item.exerciseText}}</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有运动打卡</view>
+    <view class="btn" bindtap="addExercise">今日运动打卡</view>
+  </block>
+
+  <block wx:if="{{showMeditation}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="row"><view>{{item.date}}</view><view class="tag">{{item.duration}} 分钟</view></view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有冥想记录</view>
+    <view class="btn" bindtap="addMeditation">正念冥想打卡</view>
+  </block>
+
+  <block wx:if="{{showSkincare}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="row"><view>{{item.date}}</view><view class="tag">已完成</view></view>
+      <view wx:if="{{item.note}}" style="margin-top:8rpx">{{item.note}}</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有护肤记录</view>
+    <view class="btn" bindtap="addSkincare">古法美颜打卡</view>
+  </block>
+
+  <block wx:if="{{showCombing}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="row"><view>{{item.date}}</view><view class="tag">{{item.times}} 次</view></view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有梳头记录</view>
+    <view class="btn" bindtap="addCombing">梳头打卡</view>
+  </block>
+
+  <block wx:if="{{showDiet}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="muted">{{item.date}}</view>
+      <view style="margin-top:8rpx">饮水 {{item.water}} 杯</view>
+      <view>早餐：{{item.breakfast}}</view>
+      <view>午餐：{{item.lunch}}</view>
+      <view>晚餐：{{item.dinner}}</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有饮食记录</view>
+    <view class="btn" bindtap="addDiet">记录今日饮食</view>
+  </block>
+
+  <block wx:if="{{showTapping}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="row"><view>{{item.date}}</view><view class="tag">已完成</view></view>
+      <view wx:if="{{item.note}}" style="margin-top:8rpx">{{item.note}}</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有拍打记录</view>
+    <view class="btn" bindtap="addTapping">睡前经络拍打</view>
+  </block>
+
+  <block wx:if="{{showDiary}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="muted">{{item.date}}</view>
+      <view style="margin-top:8rpx">{{item.content}}</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有觉察日记</view>
+    <view class="btn" bindtap="addDiary">写觉察日记</view>
+  </block>
+
+  <block wx:if="{{showScore}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="row"><view>{{item.date}}</view><view class="tag">{{item.score}} / 10</view></view>
+      <view wx:if="{{item.note}}" style="margin-top:8rpx">{{item.note}}</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有状态打分</view>
+    <view class="btn" bindtap="addScore">今日状态打分</view>
+  </block>
+</view>

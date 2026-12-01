@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="section-tabs">
+    <view wx:for="{{tabs}}" wx:key="key" class="{{item.tabClass}}" data-key="{{item.key}}" bindtap="switchTab">{{item.label}}</view>
+  </view>
+
+  <block wx:if="{{showHabits}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="row">
+        <view>{{item.name}}</view>
+        <view class="tag">连续 {{item.streak}} 天</view>
+      </view>
+      <view class="row" style="margin-top:16rpx">
+        <view class="{{item.statusClass}}">{{item.statusText}}</view>
+        <view>
+          <text class="btn btn-plain" style="margin-right:16rpx" data-id="{{item.id}}" bindtap="toggleHabit">{{item.toggleLabel}}</text>
+          <text class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有习惯</view>
+    <view class="btn" bindtap="addHabit">新增习惯</view>
+  </block>
+
+  <block wx:if="{{showNotes}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="muted">{{item.date}}</view>
+      <view style="margin-top:8rpx">{{item.content}}</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有记事</view>
+    <view class="btn" bindtap="addNote">写记事</view>
+  </block>
+
+  <block wx:if="{{showFamily}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="row">
+        <view class="{{item.itemClass}}">{{item.item}}</view>
+        <view class="tag">{{item.related}}</view>
+      </view>
+      <view class="muted" style="margin-top:8rpx">{{item.time}}</view>
+      <view class="row" style="margin-top:16rpx">
+        <view class="btn btn-plain" data-id="{{item.id}}" bindtap="toggleFamily">{{item.toggleLabel}}</view>
+        <view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有家庭/育儿安排</view>
+    <view class="btn" bindtap="addFamily">新增安排</view>
+  </block>
+
+  <block wx:if="{{showHobbies}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view>{{item.item}}</view>
+      <view class="muted" style="margin-top:8rpx">{{item.date}}</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有爱好记录</view>
+    <view class="btn" bindtap="addHobby">记录爱好</view>
+  </block>
+
+  <block wx:if="{{showSmile}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="row"><view>{{item.date}}</view><view class="tag">已打卡</view></view>
+      <view wx:if="{{item.note}}" style="margin-top:8rpx">{{item.note}}</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">今天还没有微笑打卡</view>
+    <view class="btn" bindtap="addSmile">今日微笑打卡</view>
+  </block>
+
+  <block wx:if="{{showPhotos}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view>{{item.note}}</view>
+      <view class="muted" style="margin-top:8rpx">{{item.date}}</view>
+      <view class="row" style="margin-top:16rpx"><view></view><view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view></view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有拍照记录（第一版仅文字）</view>
+    <view class="btn" bindtap="addPhoto">记录拍照</view>
+  </block>
+
+  <block wx:if="{{showRelations}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="card-title">{{item.name}}</view>
+      <view class="muted">{{item.note}}</view>
+      <view wx:for="{{item.followUps}}" wx:for-item="f" wx:key="time" style="margin-top:12rpx">
+        <view class="muted">{{f.time}}</view><view>{{f.content}}</view>
+      </view>
+      <view class="row" style="margin-top:16rpx">
+        <view class="btn btn-plain" data-id="{{item.id}}" bindtap="openFollow">追加往来</view>
+        <view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有人际关系记录</view>
+    <view class="btn" bindtap="addRelation">新增记录</view>
+  </block>
+</view>

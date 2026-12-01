@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="card" bindtap="goWork">
+    <view class="card-title">今日概览</view>
+    <view class="row">
+      <view class="muted">待办 {{todo.done}}/{{todo.total}}（{{todo.percent}}%）</view>
+      <view class="muted">健康打卡 {{health.done}}/{{health.total}}</view>
+    </view>
+  </view>
+
+  <view class="card" bindtap="goHealth">
+    <view class="card-title">健康速览</view>
+    <view class="row">
+      <view>最近状态打分：{{scoreText}}</view>
+      <view class="muted">作息 {{sleepText}} ｜ 运动 {{exerciseText}}</view>
+    </view>
+  </view>
+
+  <view class="card" bindtap="goWealth">
+    <view class="card-title">创富速览</view>
+    <view class="row">
+      <view class="muted">今日结余 ¥{{wealth.todayBalance}}</view>
+      <view class="muted">资产总额 ¥{{wealth.totalAsset}}</view>
+      <view class="muted">本月副业 ¥{{wealth.monthSideIncome}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">今日日记</view>
+    <view class="row">
+      <view class="{{healthDiaryClass}}">觉察日记：{{healthDiaryText}}</view>
+      <view class="btn btn-plain" bindtap="goHealth">去写</view>
+    </view>
+    <view class="row" style="margin-top:16rpx">
+      <view class="{{wealthDiaryClass}}">财富日记：{{wealthDiaryText}}</view>
+      <view class="btn btn-plain" bindtap="goWealth">去写</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">进入板块</view>
+    <view class="row">
+      <view class="tag" bindtap="goWork">工作</view>
+      <view class="tag" bindtap="goLife">生活</view>
+      <view class="tag" bindtap="goHealth">健康</view>
+      <view class="tag" bindtap="goWealth">创富</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">数据备份</view>
+    <view class="row">
+      <view class="muted">导出 / 导入本地备份</view>
+      <view>
+        <text class="btn btn-plain" style="margin-right:16rpx" bindtap="exportData">导出备份</text>
+        <text class="btn btn-plain" bindtap="importData">导入恢复</text>
+      </view>
+    </view>
+  </view>
+</view>

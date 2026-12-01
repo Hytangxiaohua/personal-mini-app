@@ -1,0 +1,29 @@
+# ===== 微信小程序 / 通用 =====
+# 依赖目录
+node_modules/
+miniprogram_npm/
+
+# 本地私有配置（含 AppID、本地环境信息，不入库）
+project.private.config.json
+
+# 构建与编译产物
+dist/
+build/
+*.log
+npm-debug.log*
+
+# 备份打包产物（源码 zip 不纳入版本管理）
+*.zip
+*.tar.gz
+
+# 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# 本地缓存 / 临时文件
+.cache/
+tmp/

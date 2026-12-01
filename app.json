@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/work/work",
+    "pages/life/life",
+    "pages/health/health",
+    "pages/wealth/wealth"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "我的个人管理",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f8"
+  },
+  "tabBar": {
+    "color": "#8a8f99",
+    "selectedColor": "#4a7dff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/work/work", "text": "工作" },
+      { "pagePath": "pages/life/life", "text": "生活" },
+      { "pagePath": "pages/health/health", "text": "健康" },
+      { "pagePath": "pages/wealth/wealth", "text": "创富" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="section-tabs">
+    <view wx:for="{{tabs}}" wx:key="key" class="{{item.tabClass}}" data-key="{{item.key}}" bindtap="switchTab">{{item.label}}</view>
+  </view>
+
+  <block wx:if="{{showTodos}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="row">
+        <view class="{{item.titleClass}}">{{item.title}}</view>
+        <view class="{{item.priorityClass}}">{{item.priorityLabel}}</view>
+      </view>
+      <view class="row" style="margin-top:16rpx">
+        <view class="muted">{{item.date}}</view>
+        <view>
+          <text class="btn btn-plain" style="margin-right:16rpx" data-id="{{item.id}}" bindtap="toggleDone">{{item.toggleLabel}}</text>
+          <text class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有待办，添加一件今日事项吧</view>
+    <view class="btn" bindtap="openTodoForm">新增待办</view>
+  </block>
+
+  <block wx:if="{{showProjects}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="row">
+        <view class="card-title">{{item.name}}</view>
+        <view class="tag">{{item.statusLabel}}</view>
+      </view>
+      <view class="muted">阶段：{{item.stageText}}</view>
+      <view class="muted" wx:if="{{item.milestoneText}}">里程碑：{{item.milestoneText}}</view>
+      <view class="row" style="margin-top:16rpx">
+        <view class="muted">{{item.date}}</view>
+        <view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有项目</view>
+    <view class="btn" bindtap="openProjectForm">新增项目</view>
+  </block>
+
+  <block wx:if="{{showLogs}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="muted">{{item.date}}</view>
+      <view style="margin-top:8rpx">{{item.content}}</view>
+      <view class="row" style="margin-top:16rpx">
+        <view></view>
+        <view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有工作日志</view>
+    <view class="btn" bindtap="openLogForm">写日志</view>
+  </block>
+
+  <block wx:if="{{showContacts}}">
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="card-title">{{item.name}}</view>
+      <view class="muted">{{item.note}}</view>
+      <view wx:for="{{item.followUps}}" wx:for-item="f" wx:key="time" style="margin-top:12rpx">
+        <view class="muted">{{f.time}}</view>
+        <view>{{f.content}}</view>
+      </view>
+      <view class="row" style="margin-top:16rpx">
+        <view class="btn btn-plain" data-id="{{item.id}}" bindtap="openFollow">追加跟进</view>
+        <view class="btn btn-plain" data-id="{{item.id}}" bindtap="remove">删除</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有客户/沟通记录</view>
+    <view class="btn" bindtap="openContactForm">新增记录</view>
+  </block>
+</view>
