@@ -1,0 +1,6 @@
+<view class="card">
+  <view class="title">{{date}} 身体状态打分</view>
+  <view class="muted" style="margin:24rpx 0;">当前打分：{{score}} / 10</view>
+  <slider min="1" max="10" value="{{score}}" bindchange="onChange" show-value />
+</view>
+<view class="card"><view class="btn" bindtap="onSave">保存</view></view>

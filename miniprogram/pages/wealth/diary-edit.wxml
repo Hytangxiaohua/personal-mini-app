@@ -1,0 +1,5 @@
+<view class="card">
+  <view class="muted">{{date}} 财富觉察日记</view>
+  <textarea value="{{content}}" bindinput="onInput" placeholder="写下今日财富觉察" style="width:100%;min-height:400rpx;padding:16rpx;box-sizing:border-box;" />
+</view>
+<view class="card"><view class="btn" bindtap="onSave">保存</view></view>

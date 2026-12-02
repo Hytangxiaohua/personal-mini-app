@@ -1,0 +1,17 @@
+<view class="card">
+  <view class="title">{{title}}</view>
+  <picker mode="date" value="{{itemDate}}" bindchange="onDate"><view class="muted" style="padding:12rpx 0;">{{itemDate}}</view></picker>
+  <textarea value="{{content}}" bindinput="onInput" placeholder="记一笔" style="width:100%;min-height:160rpx;padding:12rpx;box-sizing:border-box;" />
+  <view class="btn" bindtap="onSave">{{editingId?'更新':'保存'}}</view>
+</view>
+<view class="card">
+  <view wx:if="{{list.length===0}}" class="empty">暂无记录</view>
+  <view wx:for="{{list}}" wx:key="id" class="card" style="margin:0 0 16rpx 0;border:1rpx solid #eee;">
+    <view class="muted">{{item.date}}</view>
+    <view>{{item.content}}</view>
+    <view class="row" style="gap:20rpx;margin-top:8rpx;">
+      <view class="primary-text" data-id="{{item.id}}" bindtap="onEdit">编辑</view>
+      <view class="danger-text" data-id="{{item.id}}" bindtap="onDelete">删除</view>
+    </view>
+  </view>
+</view>

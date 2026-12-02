@@ -1,0 +1,23 @@
+# WorkBuddy 本地状态与记忆（工具内部数据，非项目源码）
+.workbuddy/
+
+# 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# 日志与缓存
+*.log
+*.tmp
+__pycache__/
+.pytest_cache/
+node_modules/
+
+# 临时抓取文件（如早期豆包文档解析残留）
+doubao_doc.html
+doubao_rendered.html
+docx.js
+js/

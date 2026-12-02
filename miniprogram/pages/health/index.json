@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "健康",
+  "usingComponents": {
+    "checkin-row": "/components/checkin-row/checkin-row"
+  }
+}

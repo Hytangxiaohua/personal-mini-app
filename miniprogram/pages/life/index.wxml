@@ -1,0 +1,9 @@
+<view class="card">
+  <view class="title">生活</view>
+  <view class="row" style="flex-wrap:wrap;gap:20rpx;margin-top:20rpx;">
+    <view wx:for="{{items}}" wx:key="type" class="card" style="width:42%;margin:0;" data-type="{{item.type}}" bindtap="goItem">
+      <view class="title">{{item.title}}</view>
+      <view class="muted">{{item.desc}}</view>
+    </view>
+  </view>
+</view>

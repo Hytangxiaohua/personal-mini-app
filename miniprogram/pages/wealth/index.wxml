@@ -1,0 +1,36 @@
+<view class="card">
+  <view class="row between">
+    <view class="title">今日收支结余</view><view class="muted">{{today}}</view>
+  </view>
+  <view style="font-size:48rpx;font-weight:500;margin:16rpx 0;">¥{{todayBalance}}</view>
+  <view class="row between" style="border-top:1rpx solid #eee;padding-top:16rpx;">
+    <view>当前资产总额 <text class="primary-text">¥{{assetTotal}}</text></view>
+    <view class="primary-text" bindtap="toggleBaseEditor">设基准</view>
+  </view>
+  <view>本月副业收入合计 <text class="primary-text">¥{{monthSideIncome}}</text></view>
+  <view wx:if="{{showBaseEditor}}" style="margin-top:16rpx;">
+    <input value="{{baseYuan}}" bindinput="onBaseInput" type="digit" placeholder="输入资产基准（元）" style="border:1rpx solid #ddd;padding:12rpx;" />
+    <view class="btn" style="margin-top:12rpx;" bindtap="saveBase">保存基准</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="row between" style="padding:16rpx 0;" bindtap="goSideQuick"><view>每日副业收入</view><view class="muted">›</view></view>
+  <view class="row between" style="padding:16rpx 0;" bindtap="goRecordEdit"><view>日常记账</view><view class="muted">›</view></view>
+  <view class="row between" style="padding:16rpx 0;" bindtap="goGoals"><view>目标与进度</view><view class="muted">›</view></view>
+  <view class="row between" style="padding:16rpx 0;" bindtap="goDiary"><view>财富觉察日记</view><view class="muted">›</view></view>
+</view>
+
+<view class="card">
+  <view class="title" style="margin-bottom:12rpx;">收支流水</view>
+  <view wx:if="{{records.length===0}}" class="empty">暂无记录</view>
+  <view wx:for="{{records}}" wx:key="id" class="row between" style="padding:14rpx 0;border-bottom:1rpx solid #eee;" data-id="{{item.id}}" bindtap="editRecord">
+    <view>
+      <view>{{item.category}}</view>
+      <view class="muted">{{item.date}} {{item.note}}</view>
+    </view>
+    <view class="{{item.type==='income'?'primary-text':'danger-text'}}">
+      {{item.type==='income'?'+':'-'}}¥{{item.amountCents/100}}
+    </view>
+  </view>
+</view>

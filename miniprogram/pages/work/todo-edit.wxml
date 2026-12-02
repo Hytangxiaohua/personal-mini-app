@@ -1,0 +1,12 @@
+<view class="card">
+  <view class="muted">待办内容</view>
+  <input value="{{content}}" bindinput="onInput" placeholder="要做什么" style="padding:12rpx 0;" />
+  <view class="muted" style="margin-top:12rpx;">优先级</view>
+  <view class="row" style="gap:16rpx;margin-top:8rpx;">
+    <view wx:for="{{priorities}}" wx:key="*this" class="{{priority===item?'btn':'btn-ghost'}}" data-p="{{item}}" bindtap="onPriority">{{item}}</view>
+  </view>
+</view>
+<view class="card">
+  <view class="btn" bindtap="onSave">保存</view>
+  <view wx:if="{{id}}" class="btn-ghost" style="margin-top:20rpx;color:#E24B4A;border-color:#E24B4A;" bindtap="onDelete">删除</view>
+</view>
