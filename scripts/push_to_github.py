@@ -64,8 +64,11 @@ def main():
     print('远程最新 commit：%s' % parent_sha[:10])
 
     # 3. 列出本地 Git 追踪的全部文件
-    out = subprocess.check_output(['git', 'ls-files'], text=True)
-    files = [f for f in out.splitlines() if f.strip()]
+    # 用 -z 以 NUL 分隔，并关闭 quotepath，避免中文文件名被转义成 \344 形式
+    out = subprocess.check_output(
+        ['git', '-c', 'core.quotepath=false', 'ls-files', '-z']
+    ).decode('utf-8')
+    files = [f for f in out.split('\x00') if f.strip()]
     print('本地待推送文件数：%d' % len(files))
 
     # 4. 逐个文件创建 blob（内容为 base64）
