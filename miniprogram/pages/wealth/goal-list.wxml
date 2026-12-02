@@ -1,0 +1,14 @@
+<view class="card">
+  <view class="title" style="margin-bottom:16rpx;">目标与进度</view>
+  <view wx:if="{{goals.length===0}}" class="empty">暂无目标</view>
+  <view wx:for="{{goals}}" wx:key="id" class="card" style="margin:0 0 16rpx 0;border:1rpx solid #eee;" data-id="{{item.id}}" bindtap="editGoal">
+    <view class="row between">
+      <view class="title">{{item.name}} <text wx:if="{{item.focus}}" class="primary-text">[焦点]</text></view>
+      <view class="muted" data-id="{{item.id}}" catchtap="setFocus">{{item.focus?'取消焦点':'设为焦点'}}</view>
+    </view>
+    <view class="muted" style="margin:8rpx 0;">¥{{item.currentYuan}} / ¥{{item.targetYuan}}（{{item.percent}}%）</view>
+    <view class="progress-track"><view class="progress-fill" style="width:{{item.percent}}%;"></view></view>
+    <view class="muted" style="margin-top:8rpx;">下次跟进：{{item.nextFollowUp||'未设置'}}</view>
+  </view>
+  <view class="btn" bindtap="addGoal">新增目标</view>
+</view>

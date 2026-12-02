@@ -1,0 +1,24 @@
+<view class="card">
+  <view class="muted">目标名称</view>
+  <input value="{{name}}" data-field="name" bindinput="onInput" placeholder="如：攒钱目标" style="padding:12rpx 0;" />
+  <view class="muted" style="margin-top:12rpx;">类型</view>
+  <view class="row" style="gap:16rpx;margin-top:8rpx;">
+    <view wx:for="{{types}}" wx:key="*this" class="{{type===item?'btn':'btn-ghost'}}" data-type="{{item}}" bindtap="onTypeChange">{{item}}</view>
+  </view>
+  <view class="muted" style="margin-top:16rpx;">当前值（元）</view>
+  <input value="{{currentYuan}}" data-field="currentYuan" bindinput="onInput" type="digit" style="padding:12rpx 0;" />
+  <view class="muted">目标值（元）</view>
+  <input value="{{targetYuan}}" data-field="targetYuan" bindinput="onInput" type="digit" style="padding:12rpx 0;" />
+  <view class="muted">下次跟进日</view>
+  <picker mode="date" value="{{nextFollowUp}}" bindchange="onInput">
+    <view data-field="nextFollowUp" bindtap="onInput" style="padding:12rpx 0;">{{nextFollowUp||'请选择'}}</view>
+  </picker>
+  <view class="row between" style="margin-top:16rpx;">
+    <view>设为焦点目标</view>
+    <switch checked="{{focus}}" bindchange="onFocusChange" />
+  </view>
+</view>
+<view class="card">
+  <view class="btn" bindtap="onSave">保存</view>
+  <view wx:if="{{id}}" class="btn-ghost" style="margin-top:20rpx;color:#E24B4A;border-color:#E24B4A;" bindtap="onDelete">删除</view>
+</view>

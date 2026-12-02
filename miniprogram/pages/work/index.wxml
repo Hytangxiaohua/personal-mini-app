@@ -1,0 +1,40 @@
+<view class="card">
+  <view class="row" style="gap:16rpx;">
+    <view class="{{tab==='todo'?'btn':'btn-ghost'}}" data-tab="todo" bindtap="switchTab">今日待办</view>
+    <view class="{{tab==='project'?'btn':'btn-ghost'}}" data-tab="project" bindtap="switchTab">项目推进</view>
+    <view class="{{tab==='log'?'btn':'btn-ghost'}}" data-tab="log" bindtap="switchTab">工作日志</view>
+  </view>
+</view>
+
+<view wx:if="{{tab==='todo'}}" class="card">
+  <view wx:if="{{todos.length===0}}" class="empty">暂无待办</view>
+  <view wx:for="{{todos}}" wx:key="id" class="row between" style="padding:14rpx 0;border-bottom:1rpx solid #eee;">
+    <view class="row" data-id="{{item.id}}" bindtap="toggleTodo">
+      <checkbox checked="{{item.done}}" />
+      <view style="margin-left:12rpx;">
+        <view>{{item.content}}</view>
+        <view class="muted">优先级 {{item.priority}}</view>
+      </view>
+    </view>
+    <view class="muted" data-id="{{item.id}}" bindtap="editTodo">编辑</view>
+  </view>
+  <view class="btn" style="margin-top:16rpx;" bindtap="addTodo">新增待办</view>
+</view>
+
+<view wx:if="{{tab==='project'}}" class="card">
+  <view wx:if="{{projects.length===0}}" class="empty">暂无项目</view>
+  <view wx:for="{{projects}}" wx:key="id" class="card" style="margin:0 0 16rpx 0;border:1rpx solid #eee;" data-id="{{item.id}}" bindtap="editProject">
+    <view class="title">{{item.name}}</view>
+    <view class="muted">阶段：{{item.stage}} · 里程碑：{{item.milestone}} · 状态：{{item.status}}</view>
+  </view>
+  <view class="btn" bindtap="addProject">新增项目</view>
+</view>
+
+<view wx:if="{{tab==='log'}}" class="card">
+  <view wx:if="{{logs.length===0}}" class="empty">暂无日志</view>
+  <view wx:for="{{logs}}" wx:key="id" class="card" style="margin:0 0 16rpx 0;border:1rpx solid #eee;" data-id="{{item.id}}" bindtap="editLog">
+    <view class="muted">{{item.date}}</view>
+    <view>{{item.content}}</view>
+  </view>
+  <view class="btn" bindtap="addLog">新增日志</view>
+</view>

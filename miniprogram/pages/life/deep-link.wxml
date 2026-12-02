@@ -1,0 +1,55 @@
+<view class="card">
+  <view class="row" style="gap:16rpx;">
+    <view class="{{zone==='events'?'btn':'btn-ghost'}}" data-zone="events" bindtap="switchZone">深度链接事件</view>
+    <view class="{{zone==='profiles'?'btn':'btn-ghost'}}" data-zone="profiles" bindtap="switchZone">轻量档案</view>
+  </view>
+</view>
+
+<view wx:if="{{zone==='events'}}">
+  <view class="card">
+    <view class="muted">链接对象</view>
+    <input value="{{person}}" data-field="person" bindinput="onInput" style="padding:12rpx 0;" />
+    <view class="muted">日期</view>
+    <picker mode="date" value="{{eventDate}}" bindchange="onInput"><view data-field="eventDate" style="padding:12rpx 0;">{{eventDate}}</view></picker>
+    <view class="muted">场景</view>
+    <input value="{{scene}}" data-field="scene" bindinput="onInput" style="padding:12rpx 0;" />
+    <view class="muted">聊了什么</view>
+    <textarea value="{{talk}}" data-field="talk" bindinput="onInput" style="width:100%;min-height:120rpx;padding:12rpx;box-sizing:border-box;" />
+    <view class="muted">我的觉察</view>
+    <textarea value="{{insight}}" data-field="insight" bindinput="onInput" style="width:100%;min-height:120rpx;padding:12rpx;box-sizing:border-box;" />
+    <view class="muted">下次链接计划</view>
+    <input value="{{nextPlan}}" data-field="nextPlan" bindinput="onInput" style="padding:12rpx 0;" />
+    <view class="btn" bindtap="saveEvent">保存事件</view>
+  </view>
+  <view class="card">
+    <view wx:if="{{events.length===0}}" class="empty">暂无事件</view>
+    <view wx:for="{{events}}" wx:key="id" class="card" style="margin:0 0 16rpx 0;border:1rpx solid #eee;">
+      <view class="title">{{item.person}} · {{item.date}}</view>
+      <view class="muted">场景：{{item.scene}}</view>
+      <view>聊了什么：{{item.talk}}</view>
+      <view>我的觉察：{{item.insight}}</view>
+      <view>下次链接：{{item.nextPlan}}</view>
+      <view class="danger-text" data-id="{{item.id}}" bindtap="deleteEvent">删除</view>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{zone==='profiles'}}">
+  <view class="card">
+    <view class="muted">姓名</view>
+    <input value="{{pName}}" data-field="pName" bindinput="onInput" style="padding:12rpx 0;" />
+    <view class="muted">关系分类</view>
+    <input value="{{relation}}" data-field="relation" bindinput="onInput" style="padding:12rpx 0;" />
+    <view class="muted">重要日期</view>
+    <input value="{{importantDate}}" data-field="importantDate" bindinput="onInput" placeholder="如 1990-05-01" style="padding:12rpx 0;" />
+    <view class="btn" bindtap="saveProfile">保存档案</view>
+  </view>
+  <view class="card">
+    <view wx:if="{{profiles.length===0}}" class="empty">暂无档案</view>
+    <view wx:for="{{profiles}}" wx:key="id" class="card" style="margin:0 0 16rpx 0;border:1rpx solid #eee;">
+      <view class="title">{{item.name}} · {{item.relation}}</view>
+      <view class="muted">重要日期：{{item.importantDate}}</view>
+      <view class="danger-text" data-id="{{item.id}}" bindtap="deleteProfile">删除</view>
+    </view>
+  </view>
+</view>

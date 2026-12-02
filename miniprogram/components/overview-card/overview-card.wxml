@@ -1,0 +1,4 @@
+<view class="card">
+  <view class="title">{{title}}</view>
+  <slot />
+</view>

@@ -1,0 +1,19 @@
+<view class="card">
+  <view class="title">数据备份</view>
+  <view class="muted" style="margin:16rpx 0;line-height:1.8;">
+    所有数据仅保存在本机。清理微信缓存会导致数据永久丢失，请定期导出备份文件并妥善保存。
+  </view>
+  <view class="btn" bindtap="onExport">导出备份</view>
+  <view class="btn-ghost" style="margin-top:20rpx;" bindtap="onImport">导入备份</view>
+  <view wx:if="{{lastExport}}" class="muted" style="margin-top:16rpx;">上次导出：{{lastExport}}</view>
+</view>
+
+<view class="card">
+  <view class="title danger-text">危险操作</view>
+  <view class="btn-ghost" style="margin-top:16rpx;color:#E24B4A;border-color:#E24B4A;" bindtap="onClear">清空全部数据</view>
+</view>
+
+<view wx:if="{{showDevTools}}" class="card">
+  <view class="title">开发调试</view>
+  <view class="btn-ghost" style="margin-top:16rpx;" bindtap="onFillDemo">填充示例数据</view>
+</view>

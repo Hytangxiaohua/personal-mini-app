@@ -1,0 +1,10 @@
+<view class="card">
+  <view class="muted">日期</view>
+  <picker mode="date" value="{{date}}" bindchange="onDate"><view style="padding:12rpx 0;">{{date}}</view></picker>
+  <view class="muted">工作日志 / 复盘</view>
+  <textarea value="{{content}}" bindinput="onInput" placeholder="今日工作与复盘" style="width:100%;min-height:200rpx;padding:12rpx;box-sizing:border-box;" />
+</view>
+<view class="card">
+  <view class="btn" bindtap="onSave">保存</view>
+  <view wx:if="{{id}}" class="btn-ghost" style="margin-top:20rpx;color:#E24B4A;border-color:#E24B4A;" bindtap="onDelete">删除</view>
+</view>

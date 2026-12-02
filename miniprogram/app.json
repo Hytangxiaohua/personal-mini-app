@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/overview/index",
+    "pages/work/index",
+    "pages/work/todo-edit",
+    "pages/work/project-edit",
+    "pages/work/log-edit",
+    "pages/life/index",
+    "pages/life/record-list",
+    "pages/life/deep-link",
+    "pages/health/index",
+    "pages/health/diary-edit",
+    "pages/health/body-score",
+    "pages/wealth/index",
+    "pages/wealth/record-edit",
+    "pages/wealth/goal-list",
+    "pages/wealth/goal-edit",
+    "pages/wealth/diary-edit",
+    "pages/settings/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "一骅日课手账",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#888888",
+    "selectedColor": "#1D9E75",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/overview/index", "text": "总览" },
+      { "pagePath": "pages/work/index", "text": "工作" },
+      { "pagePath": "pages/life/index", "text": "生活" },
+      { "pagePath": "pages/health/index", "text": "健康" },
+      { "pagePath": "pages/wealth/index", "text": "创富" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

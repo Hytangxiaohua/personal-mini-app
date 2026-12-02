@@ -1,0 +1,61 @@
+/* 全局样式 */
+page {
+  --primary: #1D9E75;
+  --danger: #E24B4A;
+  --text: #1a1a1a;
+  --muted: #888888;
+  --bg: #f5f5f5;
+  --card: #ffffff;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 28rpx;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.row { display: flex; align-items: center; }
+.between { justify-content: space-between; }
+.muted { color: var(--muted); font-size: 24rpx; }
+.primary-text { color: var(--primary); }
+.danger-text { color: var(--danger); }
+.title { font-size: 32rpx; font-weight: 500; }
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 12rpx;
+  padding: 16rpx 32rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  border: 1rpx solid var(--primary);
+  border-radius: 12rpx;
+  padding: 14rpx 30rpx;
+  text-align: center;
+}
+.progress-track {
+  height: 10rpx;
+  background: #e8e8e8;
+  border-radius: 5rpx;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 5rpx;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 60rpx 0;
+}

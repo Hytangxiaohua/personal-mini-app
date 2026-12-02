@@ -1,0 +1,12 @@
+<view class="checkin-row">
+  <checkbox checked="{{mainChecked}}" bindtap="onMainChange" data-code="{{code}}" />
+  <view class="info">
+    <view class="title">{{code}} {{title}}</view>
+    <view class="subtitle">{{subtitle}}</view>
+    <view class="subs" wx:if="{{subs.length > 0}}">
+      <label wx:for="{{subs}}" wx:key="key" class="sub">
+        <checkbox checked="{{subState[item.key]}}" bindtap="onSubChange" data-key="{{item.key}}" />{{item.label}}
+      </label>
+    </view>
+  </view>
+</view>
